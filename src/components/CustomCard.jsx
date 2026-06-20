@@ -1,0 +1,52 @@
+import Card from '@mui/material/Card';
+import CardActions from '@mui/material/CardActions';
+import CardContent from '@mui/material/CardContent';
+import CardMedia from '@mui/material/CardMedia';
+import Button from '@mui/material/Button';
+import Typography from '@mui/material/Typography';
+import SaveAltIcon from '@mui/icons-material/SaveAlt';
+import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
+import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
+import { useNavigate } from 'react-router-dom';
+
+export default function CustomCard({ item }) {
+  const navigate = useNavigate();
+
+  const title = item?.title || item?.name || "No title";
+  const image = item?.image?.medium || item?.image?.original || "https://via.placeholder.com/300x450?text=No+Image";
+
+  return (
+    <Card className="group"sx={{maxWidth: 500,borderRadius: 3,overflow: 'hidden',transition: 'all 0.4s ease',cursor: 'pointer',bgcolor: '#161b22', color: '#ffffff',border: '1px solid #2d3748','&:hover': {transform: 'translateY(-10px)',boxShadow: '0 10px 30px rgba(0, 212, 255, 0.2)',borderColor: '#00d4ff',},}}>
+      <div onClick={() => navigate(`/movies/${item.id}`)} className="relative w-full h-[310px] overflow-hidden">
+        <CardMedia component="img" alt={title} image={image} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"/>
+      </div>
+        <CardContent sx={{ padding: 2.5 }}>
+            <Typography variant="h6" sx={{ fontWeight: 'bold', mb: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              {title}
+            </Typography>
+            <Typography variant="body2"
+              sx={{height: 40,opacity: 0.7,display: '-webkit-box',WebkitLineClamp: 2,WebkitBoxOrient: 'vertical',overflow: 'hidden'}}>
+              {item?.overview? item.overview: item?.rating?.average? `Rating: ${item.rating.average}`: "Reyting mavjud emas"}
+            </Typography>
+            <Typography variant="caption"
+              sx={{ display: 'block', mt: 2, fontWeight: 700, color: '#00d4ff' }}>
+                  Genres: {item?.genres?.join(", ") || "Noma'lum"}
+            </Typography>
+            <Typography variant="caption" sx={{ display: 'block', mt: 2, fontWeight: 700, color: '#00d4ff' }}>
+              Premiered: {item?.premiered || "Noma'lum"}      
+            </Typography>
+        </CardContent>
+        <CardActions sx={{padding: 1.5,justifyContent: 'space-between',bgcolor: '#0d1117'}}>
+          <Button sx={{ color: '#ff4d4f', '&:hover': { bgcolor: 'rgba(255, 77, 79, 0.1)' } }}>
+            <FavoriteBorderIcon fontSize="small" />
+          </Button>
+          <Button sx={{ color: '#52c41a', '&:hover': { bgcolor: 'rgba(82, 196, 26, 0.1)' } }}>
+            <SaveAltIcon fontSize="small" />
+          </Button>
+          <Button onClick={() => navigate(`/movies/${item.id}`)} sx={{ color: '#ffffff', '&:hover': { bgcolor: 'rgba(255, 255, 255, 0.1)' } }}>
+            <MoreHorizIcon fontSize="small" />
+          </Button>
+        </CardActions>
+    </Card>
+  );
+}
