@@ -18,8 +18,8 @@ function MoviePage({ URL }) {
   }, [page, URL]);
 
   return (
-    <div className='min-h-screen bg-[#0b0e14] p-5'>
-      <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+    <div className='min-h-screen bg-[#0b0e14] p-3 sm:p-4 md:p-5'>
+      <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 md:gap-5 lg:gap-6">
         {product.map(item => (
           <div key={item.id} className="transition-transform duration-300 hover:-translate-y-2">
             <CustomCard item={item} />
@@ -27,12 +27,12 @@ function MoviePage({ URL }) {
         ))}
       </div>
 
-      <div className="flex items-center justify-center mt-12 p-5">
+      <div className="flex items-center justify-center mt-8 sm:mt-10 md:mt-12 p-3 sm:p-4 md:p-5 overflow-x-auto">
         <Pagination 
           count={totalPage} 
           page={page}
           onChange={(event, value) => setPage(value)} 
-          size='large' 
+          size={{ xs: 'small', sm: 'medium', md: 'large' }}
           sx={{'& .MuiPaginationItem-root': { color: '#ffffff', borderColor: '#2d3748', '&.Mui-selected': { bgcolor: '#00d4ff', color: '#000', fontWeight: 'bold', '&:hover': { bgcolor: '#00a3cc' }},
               '&:hover': { bgcolor: '#161b22', borderColor: '#00d4ff' }
             }
